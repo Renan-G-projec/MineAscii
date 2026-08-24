@@ -16,16 +16,20 @@ int8_t asciibuffer_init(struct asciibuffer *asciibuff, uint8_t width, uint8_t he
     asciibuff->data = malloc(asciibuff->max_size);
 
     if (!asciibuff->data) {
-        return -1;
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
-void asciibuffer_print(struct asciibuffer *asciibuff) {
+inline void asciibuffer_print(struct asciibuffer *asciibuff) {
     write(STDOUT_FILENO, asciibuff->data, asciibuff->wptr);
 }
 
-void asciibuffer_destroy(struct asciibuffer *asciibuff) {
+inline void asciibuffer_reset(struct asciibuffer *asciibuff) {
+    asciibuff->wptr = 0;
+}
+
+inline void asciibuffer_destroy(struct asciibuffer *asciibuff) {
     free(asciibuff->data);
     // Resets the terminal background color
     write(STDOUT_FILENO, "\033[0m", 4);

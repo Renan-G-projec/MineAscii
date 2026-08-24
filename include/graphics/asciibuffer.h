@@ -24,6 +24,9 @@ int8_t asciibuffer_init(struct asciibuffer *ascbuff, uint8_t width, uint8_t heig
 // Prints the whole data array in one syscall. Does NOT include the \n character.
 void asciibuffer_print(struct asciibuffer *ascbuff);
 
+// Resets the writing pointer to 0
+void asciibuffer_reset(struct asciibuffer * ascbuff);
+
 // Frees memory and destroys the asciibuffer
 void asciibuffer_destroy(struct asciibuffer *ascbuff);
 

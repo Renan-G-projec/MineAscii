@@ -28,6 +28,12 @@ void asciirenderer_render(AsciiRenderer *);
 // Copy the pixels from the current OpenGL context.
 void asciirenderer_copy_pixels(AsciiRenderer *);
 
+// Compare the current frame to the last
+void asciirenderer_tree_shake(AsciiRenderer *);
+
+// Formats the string
+void asciirenderer_format_string(AsciiRenderer *);
+
 // Prints the formatted string to the terminal
 void asciirenderer_print_pixels(AsciiRenderer *);
 

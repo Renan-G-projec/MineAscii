@@ -45,3 +45,10 @@ AsciiRenderer asciirenderer_init(uint16_t screenWidth, uint16_t screenHeight) {
     asciirenderer.screenHeight = screenHeight;
     return asciirenderer;
 }
+
+void asciirenderer_destroy(AsciiRenderer *asciirenderer) {
+    free(asciirenderer->pixels);
+    free(asciirenderer->lastFramePixels);
+    free(asciirenderer->mountedString);
+    free(asciirenderer->changedPixelsPosition);
+}

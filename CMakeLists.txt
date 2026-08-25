@@ -57,6 +57,7 @@ target_sources(MineAscii PRIVATE
     src/graphics/camera.c
     src/graphics/texture.c
     src/graphics/formatter.c
+    src/graphics/asciirenderer.c
 
     # Libraries
     external/glad/src/glad.c 

@@ -5,6 +5,13 @@
 #ifndef ASCIIRENDERER_H
 #define ASCIIRENDERER_H
 
+// Used by RGB
+#define PIXEL_SIZE_IN_BYTES 3
+// Size for the worst case scenario, where all teh colors need 3 characters
+#define ESCAPE_RGB_SEQUENCE_SIZE 20
+// Used after newlines to prevent terminal bugs
+#define ESCAPE_FORMAT_CLEAR_SIZE 4
+
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -17,7 +24,7 @@ typedef struct {
     
     uint32_t mountedStringSize;
     uint16_t numChangedPixelsPosition;
-    uint16_t screenWidth; // For putting thae \n character and resetting the color
+    uint16_t screenWidth; // For putting the \n character and resetting the color
     uint16_t screenHeight;
 } AsciiRenderer;
 

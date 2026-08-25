@@ -8,7 +8,7 @@ Formatter formatter_init(void) {
 }
 
 void formatter_get_pixels(Formatter *formatter) {
-    glReadPixels(0, 0, WINDOW_MODE_HEIGHT, WINDOW_MODE_HEIGHT, GL_RGB, GL_UNSIGNED_BYTE, formatter->pixels);
+    glReadPixels(0, 0, WINDOW_MODE_WIDTH, WINDOW_MODE_HEIGHT, GL_RGB, GL_UNSIGNED_BYTE, formatter->pixels);
     // OpenGL reads the pixel from bottom left corner. SO we need to invert the pixels order
     for (int i = 0; i < WINDOW_MODE_HEIGHT / 2; ++i) {
         static uint8_t swap_buffer[WINDOW_MODE_WIDTH * 3];
@@ -36,9 +36,17 @@ void formatter_create_string(Formatter *formatter, struct asciibuffer *asciibuff
         uint8_t green = formatter->pixels[pixel * 3 + 1];
         uint8_t blue = formatter->pixels[pixel * 3 + 2];
 
-        if (red != currentBgRed || green != currentBgGreen || blue != currentBgBlue) asciibuffer_setbgcolor(asciibuffer, red, green, blue);
+        if (red != currentBgRed || green != currentBgGreen || blue != currentBgBlue) {
+            asciibuffer_setbgcolor(asciibuffer, red, green, blue);
+            currentBgRed = red;
+            currentBgGreen = green;
+            currentBgBlue = blue;
+        }
         asciibuffer_writechar(asciibuffer, ' ');
-        asciibuffer_writechar(asciibuffer, ' ');
+        
+        if ((pixel + 1) % WINDOW_MODE_WIDTH == 0) {
+            asciibuffer_writechar(asciibuffer, '\n');
+        }
     }
 }
 

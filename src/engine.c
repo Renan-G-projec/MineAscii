@@ -7,7 +7,8 @@ int8_t engine_init(Engine *engine) {
         printf("Error initializing GLFW.\nExiting...\n");
         return -1;
     };
-
+    
+    glfwWindowHint(GLFW_VISIBLE, GL_FALSE);
     engine->window = glfwCreateWindow(WINDOW_MODE_WIDTH, WINDOW_MODE_HEIGHT, "Hello, window! - AMDG", NULL, NULL);
     glfwMakeContextCurrent(engine->window);
     gladLoadGL();
@@ -25,10 +26,10 @@ int8_t engine_init(Engine *engine) {
     engine->globalAtlas = texture_create();
     texture_load_png(engine->globalAtlas, "assets/textures/atlas.png");
     
+    engine->world = world_create(193384);
     engine->player = player_create(&engine->keyboardContext, &engine->world);
     player_set_position(&engine->player, (vec3){5.0f, CHUNK_HEIGHT, 1.f});
 
-    engine->world = world_create(193384);
 
     glEnable(GL_DEPTH_TEST);
     return 0;

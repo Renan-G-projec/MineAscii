@@ -15,6 +15,8 @@ int8_t asciibuffer_init(struct asciibuffer *asciibuff, uint8_t width, uint8_t he
     asciibuff->height = height;
     asciibuff->data = malloc(asciibuff->max_size);
 
+    write(STDOUT_FILENO, "\033[2J", 5);
+
     if (!asciibuff->data) {
         return 0;
     }
@@ -22,6 +24,7 @@ int8_t asciibuffer_init(struct asciibuffer *asciibuff, uint8_t width, uint8_t he
 }
 
 inline void asciibuffer_print(struct asciibuffer *asciibuff) {
+    write(STDOUT_FILENO, "\033[H", 3);
     write(STDOUT_FILENO, asciibuff->data, asciibuff->wptr);
 }
 

@@ -11,12 +11,14 @@
 typedef struct {
     char *pixels;
     char *lastFramePixels;
-
     char *mountedString;
-    uint32_t mountedStringSize;
 
+    uint16_t *changedPixelsPosition; // Represents an array of the position of the changed pixels. Starts at red and the following index is how many changed.
+    
+    uint32_t mountedStringSize;
+    uint16_t numChangedPixelsPosition;
     uint16_t screenWidth; // For putting thae \n character and resetting the color
-    uint16_t screenHeight; 
+    uint16_t screenHeight;
 } AsciiRenderer;
 
 // Initializes and allocated memory to the asciirenderer

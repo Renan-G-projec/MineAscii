@@ -12,16 +12,21 @@
 // Used after newlines to prevent terminal bugs
 #define ESCAPE_FORMAT_CLEAR_SIZE 4
 
-#include <stdint.h>
 #include <stdlib.h>
+#include <stdint.h>
+#include <string.h> 
+
+#include <glad/glad.h>
 
 typedef struct {
     char *pixels;
     char *lastFramePixels;
     char *mountedString;
 
+    char *swapBuffer; // Used for inverting the lines in openGL
+
     uint16_t *changedPixelsPosition; // Represents an array of the position of the changed pixels. Starts at red and the following index is how many changed.
-    
+
     uint32_t mountedStringSize;
     uint16_t numChangedPixelsPosition;
     uint16_t screenWidth; // For putting the \n character and resetting the color

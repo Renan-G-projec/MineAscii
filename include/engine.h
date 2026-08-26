@@ -17,14 +17,14 @@
 #include "graphics/input.h"
 #include "graphics/shader.h"
 #include "graphics/mesh.h"
+#include "graphics/asciirenderer.h"
 
 #define SKY_COLOR (113/255.0f), (185/255.0f), (255/255.0f), (1.0f)
 
 typedef struct {
     GLFWwindow *window;
     KeyboardCtx keyboardContext;
-    Formatter screenFormatter;
-    struct asciibuffer screen;
+    AsciiRenderer asciirenderer;
 
     Texture globalAtlas;
     World world;

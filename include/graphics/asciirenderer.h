@@ -13,10 +13,15 @@
 #define ESCAPE_FORMAT_CLEAR_SIZE 4
 
 #include <stdlib.h>
+#include <stdio.h>
 #include <stdint.h>
+#include <stdbool.h>
 #include <string.h> 
+#include <unistd.h>
 
 #include <glad/glad.h>
+
+#define write_syscall(str, num) write(STDOUT_FILENO, str, num)
 
 typedef struct {
     char *pixels;

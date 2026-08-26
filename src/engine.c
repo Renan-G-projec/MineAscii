@@ -16,11 +16,7 @@ int8_t engine_init(Engine *engine) {
     engine->keyboardContext = keyboardctx_create();
     keyboardctx_bindwindowctx(&engine->keyboardContext, engine->window);
 
-    engine->screenFormatter = formatter_init();
-    if (!asciibuffer_init(&engine->screen, WINDOW_MODE_WIDTH, WINDOW_MODE_HEIGHT)) {
-        printf("Error while initializing asciibuffer... Exiting.");
-        return -1;
-    }
+    engine->asciirenderer = asciirenderer_init(WINDOW_MODE_WIDTH, WINDOW_MODE_HEIGHT);
 
     glActiveTexture(0);
     engine->globalAtlas = texture_create();
@@ -52,10 +48,8 @@ static void engine_render(Engine *engine) {
 
     player_draw(&engine->player);
     glfwSwapBuffers(engine->window);
-    formatter_get_pixels(&engine->screenFormatter);
-    formatter_create_string(&engine->screenFormatter, &engine->screen);
-    
-    asciibuffer_print(&engine->screen);
+
+    asciirenderer_render(&engine->asciirenderer);
 }
 
 void engine_start_gameloop(Engine *engine) {
@@ -69,8 +63,7 @@ void engine_start_gameloop(Engine *engine) {
 void engine_destroy(Engine *engine) {
     world_destroy(&engine->world);
     player_destroy(&engine->player);
-    formatter_destroy(&engine->screenFormatter);
-    asciibuffer_destroy(&engine->screen);
+    asciirenderer_destroy(&engine->asciirenderer);
     glfwDestroyWindow(engine->window);
     glfwTerminate();
 }

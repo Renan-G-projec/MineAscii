@@ -10,8 +10,6 @@
 #include "core/chunk.h"
 #include "core/player.h"
 #include "core/world.h"
-#include "graphics/asciibuffer.h"
-#include "graphics/formatter.h"
 #include "graphics/texture.h"
 #include "graphics/camera.h"
 #include "graphics/input.h"

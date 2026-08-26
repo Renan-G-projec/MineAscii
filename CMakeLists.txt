@@ -47,7 +47,6 @@ target_sources(MineAscii PRIVATE
     src/util/worldChunkHashmap.c
 
     # Graphics
-    src/graphics/asciibuffer.c 
     src/graphics/shader.c 
     src/graphics/vao.c 
     src/graphics/vbo.c 
@@ -56,7 +55,6 @@ target_sources(MineAscii PRIVATE
     src/graphics/input.c 
     src/graphics/camera.c
     src/graphics/texture.c
-    src/graphics/formatter.c
     src/graphics/asciirenderer.c
 
     # Libraries

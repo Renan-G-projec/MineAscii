@@ -32,6 +32,7 @@ int8_t engine_init(Engine *engine) {
 }
 
 static void engine_update(Engine *engine) {
+    keyboardctx_update(&engine->keyboardContext);
     player_update(&engine->player);
 }
 
@@ -64,6 +65,7 @@ void engine_destroy(Engine *engine) {
     world_destroy(&engine->world);
     player_destroy(&engine->player);
     asciirenderer_destroy(&engine->asciirenderer);
+    keyboardctx_destroy(&engine->keyboardContext);
     glfwDestroyWindow(engine->window);
     glfwTerminate();
 }

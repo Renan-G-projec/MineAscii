@@ -4,7 +4,11 @@
 
 #include <stdint.h>
 #include <string.h>
+#include <ctype.h>
 
+#include <termios.h>
+#include <unistd.h>
+#include <fcntl.h>
 #include <GLFW/glfw3.h>
 
 // About this file
@@ -13,8 +17,7 @@
 // an offscreen buffer and therefore will have different input handlings
 
 typedef struct  {
-    uint8_t keyState[256];
-    GLFWwindow* windowCtx; // Used during development in screen
+    char pressedKeys[1]; // Only 1 because termios limitations
 } KeyboardCtx;
 
 KeyboardCtx keyboardctx_create(void);
@@ -26,5 +29,7 @@ void keyboardctx_update(KeyboardCtx *);
 
 // Returns 0 on false and 1 on true
 uint8_t keyboardctx_isKeyPressed(KeyboardCtx *, unsigned char key);
+
+void keyboardctx_destroy(KeyboardCtx *kb);
 
 #endif

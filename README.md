@@ -3,8 +3,13 @@
 
 A simple voxel engine written in C with OpenGL that renders directly in your terminal.
 
+![Check the gif!](assets/videos/example.gif)
 ## Description
 This project is a block-based game implementation in C. The project uses OpenGL and offscreen rendering, taking the pixels from the GPU and building an optimized buffer. Tree shaking (aka buffer diffing) is yet not fully supported, but the game already groups by colors and write to the terminal in only one single syscall per frame.
+
+## Notes about performance
+The game may not render correctly depending on your terminal resolution or your terminal text-transfer rate. Even by optimizing the scape codes, the game is not able to render correctly, for example, on terminals with limmited I/O like the VS code integrated terminal.
+The recomendation is to use gpu-powered ones like [Kitty](https://sw.kovidgoyal.net/kitty/).
 
 ## Features
 - OpenGL Rendering
@@ -21,3 +26,6 @@ This project is a block-based game implementation in C. The project uses OpenGL 
 - The project still don't have a version for windows. Though, the defined macros make more easy to port between Operating Systems.
 - Input is still weird by terminal emulation variations. Another library is needed to take user input.
 - Clock is still not implemented. Nor deltatime. So the game speed shall be inconsistent by now.
+
+## What if i don't wanna compile the game?
+You can watch some previews and the development of the game in [here](https://stardance.hackclub.com/projects/42911)

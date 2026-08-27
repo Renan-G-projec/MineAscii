@@ -70,7 +70,7 @@ Player player_create(KeyboardCtx *keyboardContext, World *world)
     Player player;
 
     // Really don't like how window ratio is passed here
-    player.camera = camera_create((float)WINDOW_MODE_WIDTH / (float)WINDOW_MODE_HEIGHT);
+    player.camera = camera_create((float)(WINDOW_MODE_WIDTH/2) / (float)WINDOW_MODE_HEIGHT);
 
     player.lookingAt.hit = 0;
 

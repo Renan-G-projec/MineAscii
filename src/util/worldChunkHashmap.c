@@ -1,8 +1,7 @@
 // Ad Maiorem Dei Gloriam!
 #include "util/worldChunkHashmap.h"
 
-static inline unsigned int hash_world_pos(WorldPos worldPos)
-{
+static inline unsigned int hash_world_pos(WorldPos worldPos) {
     const unsigned long long k1 = 14020252567694004749ULL;
     const unsigned long long k2 = 9695998579374968831ULL;
     const unsigned long long k3 = 2860486313ULL;
@@ -19,13 +18,11 @@ static inline unsigned int hash_world_pos(WorldPos worldPos)
     return hash % NUM_BUCKETS;
 }
 
-inline bool world_pos_compare(WorldPos a, WorldPos b)
-{
+inline bool world_pos_compare(WorldPos a, WorldPos b) {
     return (a.x == b.x && a.y == b.y && a.z == b.z);
 }
 
-ChunkHashmap chunkhashmap_create()
-{
+ChunkHashmap chunkhashmap_create() {
     ChunkHashmap chunkHashmap;
 
     for (int i = 0; i < NUM_BUCKETS; ++i)
@@ -36,8 +33,7 @@ ChunkHashmap chunkhashmap_create()
     return chunkHashmap;
 }
 
-void chunkhashmap_clear(ChunkHashmap *chunkHashmap)
-{
+void chunkhashmap_clear(ChunkHashmap *chunkHashmap) {
     for (int i = 0; i < NUM_BUCKETS; ++i)
     {
         struct ChunkHashmapNode *current = chunkHashmap->buckets[i];
@@ -53,8 +49,7 @@ void chunkhashmap_clear(ChunkHashmap *chunkHashmap)
     }
 }
 
-Chunk *chunkhashmap_get(ChunkHashmap *chunkHashmap, WorldPos key)
-{
+Chunk *chunkhashmap_get(ChunkHashmap *chunkHashmap, WorldPos key) {
     struct ChunkHashmapNode *node = chunkHashmap->buckets[hash_world_pos(key)];
 
     while (node)
@@ -67,8 +62,7 @@ Chunk *chunkhashmap_get(ChunkHashmap *chunkHashmap, WorldPos key)
     return NULL;
 }
 
-Chunk *chunkhashmap_set(ChunkHashmap *chunkHashmap, WorldPos key, Chunk chunk)
-{
+Chunk *chunkhashmap_set(ChunkHashmap *chunkHashmap, WorldPos key, Chunk chunk) {
     unsigned int chunkNodeIndex = hash_world_pos(key);
     struct ChunkHashmapNode *node = chunkHashmap->buckets[chunkNodeIndex];
 
@@ -81,20 +75,24 @@ Chunk *chunkhashmap_set(ChunkHashmap *chunkHashmap, WorldPos key, Chunk chunk)
     return &newOne->chunk;
 };
 
-void chunkhashmap_delete(ChunkHashmap *chunkHashmap, WorldPos key)
-{
+void chunkhashmap_delete(ChunkHashmap *chunkHashmap, WorldPos key) {
     struct ChunkHashmapNode *node = chunkHashmap->buckets[hash_world_pos(key)];
 
-    while (node)
-    {
+    // The case where the first node is the one deleted need to be handled before the loop
+    if (node && world_pos_compare(key, node->key)) {
+        chunkHashmap->buckets[hash_world_pos(key)] = node->next;
+        chunk_destroy(&node->chunk);
+        free(node);
+        return;
+    }
+
+    while (node) {
         struct ChunkHashmapNode *parent = node;
         node = node->next;
 
-        if (!node)
-            return;
-
-        if (world_pos_compare(key, node->key))
-        {
+        if (!node) return;
+        
+        if (world_pos_compare(key, node->key)) {
             parent->next = node->next;
             chunk_destroy(&node->chunk);
             free(node);

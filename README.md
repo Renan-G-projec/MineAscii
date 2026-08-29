@@ -8,6 +8,7 @@ A simple voxel engine written in C with OpenGL that renders directly in your ter
 This project is a block-based game implementation in C. The project uses OpenGL and offscreen rendering, taking the pixels from the GPU and building an optimized buffer. Tree shaking (aka buffer diffing) is yet not fully supported, but the game already groups by colors and write to the terminal in only one single syscall per frame.
 
 ## Controls
+*Note: Make sobre your terminal is big enough or the screen will be very weird*
 - WASD/Arrows Moves the character
 - Q and E breaks and create blocks
 - IJKL moves the camera

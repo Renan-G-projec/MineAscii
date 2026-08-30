@@ -12,7 +12,7 @@ This project is a block-based game implementation in C. The project uses OpenGL 
 - WASD/Arrows Moves the character
 - Q and E breaks and create blocks
 - IJKL moves the camera
-- X exits
+- Ctrl-C exits (X exitsd gracefully on the main branch. Not on release)
 - Why that weird inputs? Because termios and the Unix api only provides the access to the terminal emulator sent bytes. Almost every only sends keys and not mouse input 
 
 ## Notes about performance

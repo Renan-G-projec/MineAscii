@@ -12,6 +12,7 @@ This project is a block-based game implementation in C. The project uses OpenGL 
 - WASD/Arrows Moves the character
 - Q and E breaks and create blocks
 - IJKL moves the camera
+- X exits
 - Why that weird inputs? Because termios and the Unix api only provides the access to the terminal emulator sent bytes. Almost every only sends keys and not mouse input 
 
 ## Notes about performance
@@ -23,6 +24,7 @@ The recomendation is to use gpu-powered ones like [Kitty](https://sw.kovidgoyal.
 - Termios Unix API
 - Optimized screen rendering
 - TrueColors (24-bit colors escape codes)
+- Infinite chunk generation
 
 ## Tecnologies
 - C

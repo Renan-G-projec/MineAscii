@@ -65,5 +65,5 @@ inline void keyboardctx_bindwindowctx(KeyboardCtx* kb, GLFWwindow *win) {
 }
 
 uint8_t keyboardctx_isKeyPressed(KeyboardCtx *kb, unsigned char key) {
-    return toupper(kb->pressedKeys[0]) == key;
+    return kb->pressedKeys[0] == key || toupper(kb->pressedKeys[0]) == key;
 }

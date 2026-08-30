@@ -34,6 +34,8 @@ int8_t engine_init(Engine *engine) {
 static void engine_update(Engine *engine) {
     keyboardctx_update(&engine->keyboardContext);
     player_update(&engine->player);
+
+    if (keyboardctx_isKeyPressed(&engine->keyboardContext, 'X')) glfwSetWindowShouldClose(engine->window, GLFW_TRUE);
 }
 
 static void engine_render(Engine *engine) {

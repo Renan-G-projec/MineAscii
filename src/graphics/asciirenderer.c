@@ -9,13 +9,15 @@ AsciiRenderer asciirenderer_init(uint16_t screenWidth, uint16_t screenHeight) {
         printf("Error: Insuficient memory to allocate for the asciirenderer (pixels).\n");
         exit(1);
     }
-
+    memset(asciirenderer.pixels, 0, sizeof(char) * screenHeight * screenWidth * PIXEL_SIZE_IN_BYTES);
+    
     asciirenderer.lastFramePixels = malloc(sizeof(char) * screenHeight * screenWidth * PIXEL_SIZE_IN_BYTES);
     if (!asciirenderer.lastFramePixels) {
         free(asciirenderer.pixels);
         printf("Error: Insuficient memory to allocate for the asciirenderer (lastFramePixels).\n");
         exit(1);
     }
+    memset(asciirenderer.lastFramePixels, 0, sizeof(char) * screenHeight * screenWidth * PIXEL_SIZE_IN_BYTES);
 
     uint16_t numNewLines = screenHeight;
     size_t stringAllocatedSize = sizeof(char) * screenWidth * screenHeight * ESCAPE_RGB_SEQUENCE_SIZE + numNewLines + ESCAPE_FORMAT_CLEAR_SIZE;
@@ -72,7 +74,33 @@ void asciirenderer_copy_pixels(AsciiRenderer *asciirenderer) {
 }
 
 void asciirenderer_tree_shake(AsciiRenderer *asciirenderer) {
-    // TO IMPLEMENT
+    bool isChanging = false;
+    asciirenderer->numChangedPixelsPosition = 0;
+
+    for (int pixel = 0; pixel < asciirenderer->screenWidth * asciirenderer->screenHeight; ++pixel) {
+        uint8_t currentPixelRed = asciirenderer->pixels[pixel * PIXEL_SIZE_IN_BYTES];
+        uint8_t currentPixelGreen = asciirenderer->pixels[pixel * PIXEL_SIZE_IN_BYTES + 1];
+        uint8_t currentPixelBlue = asciirenderer->pixels[pixel * PIXEL_SIZE_IN_BYTES + 2];
+        
+        uint8_t previousPixelRed = asciirenderer->lastFramePixels[pixel * PIXEL_SIZE_IN_BYTES];
+        uint8_t previousPixelGreen = asciirenderer->lastFramePixels[pixel * PIXEL_SIZE_IN_BYTES + 1];
+        uint8_t previousPixelBlue = asciirenderer->lastFramePixels[pixel * PIXEL_SIZE_IN_BYTES + 2];
+        
+        if (currentPixelRed != previousPixelRed || currentPixelGreen != previousPixelGreen || currentPixelBlue != previousPixelBlue) {
+            if (isChanging) {
+                asciirenderer->changedPixelsPosition[asciirenderer->numChangedPixelsPosition * 2 - 1]++;
+            } else {
+                asciirenderer->changedPixelsPosition[asciirenderer->numChangedPixelsPosition * 2] = pixel;
+                asciirenderer->changedPixelsPosition[asciirenderer->numChangedPixelsPosition * 2 + 1] = 1;
+                asciirenderer->numChangedPixelsPosition++;
+                isChanging = true;
+            }
+
+        } else {
+            isChanging = false;
+        }
+    }
+
     return;
 }
 

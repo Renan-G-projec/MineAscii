@@ -35,7 +35,7 @@ static void engine_update(Engine *engine) {
     keyboardctx_update(&engine->keyboardContext);
     player_update(&engine->player);
 
-    if (keyboardctx_isKeyPressed(&engine->keyboardContext, 'X')) glfwSetWindowShouldClose(engine->window, GLFW_TRUE);
+    if (keyboardctx_isKeyPressed(&engine->keyboardContext, 'Z')) glfwSetWindowShouldClose(engine->window, GLFW_TRUE);
 }
 
 static void engine_render(Engine *engine) {
